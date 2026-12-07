@@ -89,6 +89,13 @@
       "matchPackageNames": ["@babel/**"],
       "groupName": "babel"
     },
+    // vite has a hard time having its deps with different versions
+    {
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["vite", "vitest", "@vitest/**", "@vitejs/**"],
+      "groupName": "vite",
+      "separateMajorMinor": false
+    },
     // group all non-breaking docker-related files together, as much as possible anyways
     // some Dockerfiles have an argument, eg: `PYTHON_VERSION` in their `FROM`
     // statements, which will not be handled here. we could, theoretically,
